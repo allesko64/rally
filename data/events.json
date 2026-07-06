@@ -1,0 +1,82 @@
+[
+  {
+    "id": "evt-001",
+    "name": "Engineering All-Hands Q3",
+    "date": "2025-07-14T10:00:00Z",
+    "location": "Main Auditorium, HQ",
+    "status": "upcoming",
+    "description": "Quarterly engineering sync covering roadmap, OKRs, and team updates."
+  },
+  {
+    "id": "evt-002",
+    "name": "Product Design Sprint",
+    "date": "2025-07-21T09:00:00Z",
+    "location": "Design Studio, Floor 4",
+    "status": "upcoming",
+    "description": "Three-day intensive sprint to prototype the next flagship feature."
+  },
+  {
+    "id": "evt-003",
+    "name": "SalesForce Summit 2025",
+    "date": "2025-07-28T08:30:00Z",
+    "location": "Grand Ballroom, Marriott Downtown",
+    "status": "upcoming",
+    "description": "Annual sales summit with keynotes, breakout sessions, and awards."
+  },
+  {
+    "id": "evt-004",
+    "name": "New Hire Orientation — July",
+    "date": "2025-07-07T09:00:00Z",
+    "location": "Training Room B",
+    "status": "upcoming",
+    "description": "Welcome day for all July cohort new hires across departments."
+  },
+  {
+    "id": "evt-005",
+    "name": "Hack Week Kickoff",
+    "date": "2025-07-10T17:00:00Z",
+    "location": "Innovation Lab, Floor 2",
+    "status": "upcoming",
+    "description": "48-hour hackathon open to all employees. Teams of 2–5."
+  },
+  {
+    "id": "evt-006",
+    "name": "Security Awareness Training",
+    "date": "2025-06-18T14:00:00Z",
+    "location": "Virtual (Zoom)",
+    "status": "past",
+    "description": "Mandatory annual security training covering phishing, access management, and compliance."
+  },
+  {
+    "id": "evt-007",
+    "name": "Marketing Brand Refresh Workshop",
+    "date": "2025-06-05T10:00:00Z",
+    "location": "Creative Commons, Floor 3",
+    "status": "past",
+    "description": "Cross-functional workshop to align on the refreshed brand guidelines and tone."
+  },
+  {
+    "id": "evt-008",
+    "name": "Engineering All-Hands Q2",
+    "date": "2025-04-10T10:00:00Z",
+    "location": "Main Auditorium, HQ",
+    "status": "past",
+    "description": "Q2 engineering retrospective, roadmap preview, and team spotlights."
+  },
+  {
+    "id": "evt-009",
+    "name": "Customer Success Summit",
+    "date": "2025-05-22T09:00:00Z",
+    "location": "Rooftop Event Space",
+    "status": "past",
+    "description": "Internal summit for the CS team to share wins, learnings, and strategy for H2."
+  },
+  {
+    "id": "evt-010",
+    "name": "Data & Analytics Conf 2025",
+    "date": "2025-03-14T08:00:00Z",
+    "location": "Convention Center, Hall C",
+    "status": "past",
+    "description": "Company-wide data literacy conference with workshops and lightning talks."
+  }
+]

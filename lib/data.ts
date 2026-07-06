@@ -49,6 +49,11 @@ export function getAttendeesByEventId(eventId: string): Attendee[] {
   return getAttendees().filter((a) => a.eventId === eventId);
 }
 
+export function getUpcomingEventCount(): number {
+  const now = new Date();
+  return getEvents().filter((e) => new Date(e.date) > now).length;
+}
+
 export function getEventWithAttendeeCount(): (Event & { attendeeCount: number })[] {
   const events = getEvents();
   const attendees = getAttendees();

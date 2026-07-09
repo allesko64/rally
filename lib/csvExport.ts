@@ -1,0 +1,52 @@
+import { getAttendees } from "@/lib/data";
+
+/** CSV column headers for the attendee export. */
+const CSV_HEADERS = ["id", "name", "email", "rsvpStatus", "ticketType", "rsvpDate"] as const;
+
+/**
+ * Escapes a single CSV field value according to RFC 4180:
+ * - Wraps in double-quotes if the value contains a comma, double-quote, or newline.
+ * - Doubles any embedded double-quote characters.
+ */
+function escapeCSVField(value: string): string {
+  const needsQuoting = /[",\n\r]/.test(value);
+  if (!needsQuoting) return value;
+  return `"${value.replace(/"/g, '""')}"`;
+}
+
+/**
+ * Retrieves all attendees via {@link getAttendees} and serialises them as a
+ * UTF-8 CSV string.
+ *
+ * Fields exported per attendee: `id`, `name`, `email`, `rsvpStatus`,
+ * `ticketType`, `rsvpDate`.
+ *
+ * @returns A CSV string. When no attendees exist the string contains only the
+ *   header row so callers always receive a well-formed CSV document.
+ * @throws Re-throws any error thrown by {@link getAttendees} so that the
+ *   caller (e.g. an API route handler) can respond with the appropriate HTTP
+ *   status code.
+ */
+export function exportAttendeesToCSV(): string {
+  const attendees = getAttendees();
+
+  const header = CSV_HEADERS.join(",");
+
+  if (attendees.length === 0) {
+    return header + "\r\n";
+  }
+
+  const rows = attendees.map((attendee) => {
+    const fields: string[] = [
+      attendee.id,
+      attendee.name,
+      attendee.email,
+      attendee.rsvpStatus,
+      attendee.ticketType,
+      attendee.rsvpDate,
+    ];
+    return fields.map(escapeCSVField).join(",");
+  });
+
+  return [header, ...rows].join("\r\n") + "\r\n";
+}

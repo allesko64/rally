@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, MapPin } from "lucide-react";
 import { getEventById, getAttendeesByEventId } from "@/lib/data";
 import { Avatar } from "@/components/Avatar";
 import { StatusBadge } from "@/components/StatusBadge";
+import { ExportAttendeesButton } from "@/components/ExportAttendeesButton";
 import { formatEventDate, formatEventTime } from "@/lib/utils";
 import type { Metadata } from "next";
 
@@ -52,6 +53,7 @@ export default function EventDetailPage({ params }: EventDetailPageProps) {
             <h1 className="text-2xl font-bold text-text-primary tracking-tight">{event.name}</h1>
             <p className="text-text-secondary text-sm max-w-xl">{event.description}</p>
           </div>
+          <ExportAttendeesButton eventId={params.id} />
         </div>
 
         <div className="flex flex-wrap gap-6 pt-2">

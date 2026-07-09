@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getEventById } from "@/lib/data";
 import { exportAttendeesToCSV } from "@/lib/csvExport";
 
 /**
@@ -6,6 +7,12 @@ import { exportAttendeesToCSV } from "@/lib/csvExport";
  *
  * Generates a CSV file containing attendees for the specified event and
  * returns it as a downloadable file attachment.
+ *
+ * Verification is applied at three levels:
+ * 1. `eventId` query param must be present (400 if missing).
+ * 2. The event must exist in the data store (404 if not found).
+ * 3. `exportAttendeesToCSV` filters attendees by `eventId` at both the
+ *    data-fetch level and a row-level defensive filter.
  *
  * Query parameters:
  * - `eventId` (required) — ID of the event whose attendees to export.
@@ -15,7 +22,8 @@ import { exportAttendeesToCSV } from "@/lib/csvExport";
  * - `Content-Disposition: attachment; filename="attendees_export_<eventId>_<timestamp>.csv"`
  *
  * Returns HTTP 400 when `eventId` is missing.
- * Returns HTTP 200 with an empty (header-only) CSV when no attendees exist.
+ * Returns HTTP 404 when the event does not exist.
+ * Returns HTTP 200 with an empty (header-only) CSV when the event exists but has no attendees.
  * Returns HTTP 500 when data retrieval fails.
  */
 export async function GET(request: Request) {
@@ -26,6 +34,16 @@ export async function GET(request: Request) {
     return NextResponse.json(
       { error: "Missing required query parameter: eventId" },
       { status: 400 }
+    );
+  }
+
+  // Verify the event exists before attempting to export its attendees.
+  // This prevents a valid-looking but empty CSV being returned for unknown IDs.
+  const event = getEventById(eventId);
+  if (!event) {
+    return NextResponse.json(
+      { error: `Event not found: ${eventId}` },
+      { status: 404 }
     );
   }
 

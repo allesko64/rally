@@ -15,21 +15,30 @@ function escapeCSVField(value: string): string {
 }
 
 /**
- * Retrieves attendees for the given event via {@link getAttendeesByEventId}
- * and serialises them as a UTF-8 CSV string.
+ * Retrieves attendees for the given event and serialises them as a UTF-8 CSV
+ * string.
+ *
+ * Attendees are first fetched via {@link getAttendeesByEventId} and then
+ * defensively re-filtered by `eventId` so that the output is guaranteed to
+ * contain only records belonging to the requested event, regardless of any
+ * future changes to the data layer.
  *
  * Fields exported per attendee: `id`, `name`, `email`, `rsvpStatus`,
  * `ticketType`, `rsvpDate`.
  *
- * @param eventId - The event whose attendees should be exported.
- * @returns A CSV string. When no attendees exist the string contains only the
- *   header row so callers always receive a well-formed CSV document.
+ * @param eventId - The ID of the event whose attendees should be exported.
+ * @returns A CSV string. When no matching attendees exist the string contains
+ *   only the header row so callers always receive a well-formed CSV document.
  * @throws Re-throws any error thrown by {@link getAttendeesByEventId} so that
  *   the caller (e.g. an API route handler) can respond with the appropriate
  *   HTTP status code.
  */
 export function exportAttendeesToCSV(eventId: string): string {
-  const attendees = getAttendeesByEventId(eventId);
+  // Fetch attendees scoped to the event, then apply a defensive filter to
+  // guarantee no cross-event data leaks into the CSV output.
+  const attendees = getAttendeesByEventId(eventId).filter(
+    (a) => a.eventId === eventId
+  );
 
   const header = CSV_HEADERS.join(",");
 

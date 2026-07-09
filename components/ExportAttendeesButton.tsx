@@ -24,7 +24,7 @@ export function ExportAttendeesButton({ eventId: _eventId }: ExportAttendeesButt
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/export-attendees");
+      const response = await fetch(`/api/export-attendees?eventId=${encodeURIComponent(_eventId)}`);
 
       if (!response.ok) {
         throw new Error(`Server responded with ${response.status}`);
